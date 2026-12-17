@@ -1,4 +1,1245 @@
 {
   "project": "Task_001 Financial Agent",
-  "events": []
+  "events": [
+    {
+      "event_id": 1,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute",
+      "agent": "planner",
+      "parent_step": null,
+      "step": 0,
+      "type": "planner",
+      "data": {
+        "run_id": "e6c3d734",
+        "n_steps": 4,
+        "steps": [
+          "search_knowledge_base",
+          "compound_interest",
+          "compound_interest",
+          "currency_rate"
+        ]
+      }
+    },
+    {
+      "event_id": 2,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 3,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "search_knowledge_base",
+        "args": {
+          "query": "дохідність ОВДП та очікувана дохідність акцій для базового сценарію"
+        }
+      }
+    },
+    {
+      "event_id": 4,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "search_knowledge_base",
+        "content": "{\"status\": \"success\", \"data\": {\"results\": [{\"id\": \"04_shares_chunk_3\", \"source\": \"04_shares.md\", \"title\": \"Демонстраційна очікувана дохідність для базового сценарію\", \"text\": \"> **Допущення сценарію (навчальне демонстраційне значення):** у базовому\\n> розрахунковому сценарії проєкту (hw-2.md: інвестиція 100 000 грн на 5 років\\n> в акції Apple) закладено **очікувану середньорічну дохідність 9% річних**\\n> (frequency=1). Значення фіксовано у `config.py` (змінна середовища\\n> `AAPL_EXPECTED_ANNUAL_"
+      }
+    },
+    {
+      "event_id": 5,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 6,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "За базою знань: ОВДП - 13.5% річних (щопіврічна капіталізація, frequency=2), акції Apple - очікувана середньорічна дохідність 9%."
+      }
+    },
+    {
+      "event_id": 7,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute",
+      "agent": "replanner",
+      "parent_step": null,
+      "step": 1,
+      "type": "replanner",
+      "data": {
+        "decision": "continue",
+        "reason": "Отримано ставки з KB, залишилось 3 розрахункові кроки.",
+        "n_updated_steps": 3
+      }
+    },
+    {
+      "event_id": 8,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 9,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "compound_interest",
+        "args": {
+          "principal": 100000,
+          "rate": 12,
+          "years": 5,
+          "frequency": 1
+        }
+      }
+    },
+    {
+      "event_id": 10,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "compound_interest",
+        "content": "{\"status\": \"success\", \"data\": {\"principal\": 100000.0, \"final_amount\": 176234.17, \"interest_earned\": 76234.17, \"rate\": 12.0, \"years\": 5.0, \"frequency\": 1}}"
+      }
+    },
+    {
+      "event_id": 11,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 12,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "Депозит: 176 234.17 грн (дохід 76 234.17 грн)."
+      }
+    },
+    {
+      "event_id": 13,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute",
+      "agent": "replanner",
+      "parent_step": null,
+      "step": 1,
+      "type": "replanner",
+      "data": {
+        "decision": "continue",
+        "reason": "Депозит розраховано, залишилось 2 кроки.",
+        "n_updated_steps": 2
+      }
+    },
+    {
+      "event_id": 14,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 15,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "compound_interest",
+        "args": {
+          "principal": 100000,
+          "rate": 13.5,
+          "years": 5,
+          "frequency": 2
+        }
+      }
+    },
+    {
+      "event_id": 16,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "compound_interest",
+        "content": "{\"status\": \"success\", \"data\": {\"principal\": 100000.0, \"final_amount\": 192167.01, \"interest_earned\": 92167.01, \"rate\": 13.5, \"years\": 5.0, \"frequency\": 2}}"
+      }
+    },
+    {
+      "event_id": 17,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 18,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "ОВДП: 192 167.01 грн (дохід 92 167.01 грн)."
+      }
+    },
+    {
+      "event_id": 19,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute",
+      "agent": "replanner",
+      "parent_step": null,
+      "step": 1,
+      "type": "replanner",
+      "data": {
+        "decision": "continue",
+        "reason": "ОВДП розраховано, залишився 1 крок (акції).",
+        "n_updated_steps": 1
+      }
+    },
+    {
+      "event_id": 20,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 2
+      }
+    },
+    {
+      "event_id": 21,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "currency_rate",
+        "args": {
+          "base": "UAH",
+          "target": "USD",
+          "amount": 100000
+        }
+      }
+    },
+    {
+      "event_id": 22,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "stock_price",
+        "args": {
+          "ticker": "AAPL"
+        }
+      }
+    },
+    {
+      "event_id": 23,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "currency_rate",
+        "content": "{\"status\": \"success\", \"data\": {\"base\": \"UAH\", \"target\": \"USD\", \"rate\": 0.024096, \"convention\": \"rate = скільки одиниць цільової валюти коштує 1 одиниця базової валюти\", \"amount\": 100000.0, \"converted_amount\": 2409.6}}"
+      }
+    },
+    {
+      "event_id": 24,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "stock_price",
+        "content": "{\"status\": \"success\", \"data\": {\"ticker\": \"AAPL\", \"price_usd\": 225.5}}"
+      }
+    },
+    {
+      "event_id": 25,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 26,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "tool_call",
+      "data": {
+        "tool": "compound_interest",
+        "args": {
+          "principal": 2409.6,
+          "rate": 9,
+          "years": 5,
+          "frequency": 1
+        }
+      }
+    },
+    {
+      "event_id": 27,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "tool_result",
+      "data": {
+        "tool": "compound_interest",
+        "content": "{\"status\": \"success\", \"data\": {\"principal\": 2409.6, \"final_amount\": 3707.47, \"interest_earned\": 1297.87, \"rate\": 9.0, \"years\": 5.0, \"frequency\": 1}}"
+      }
+    },
+    {
+      "event_id": 28,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 3,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 29,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 3,
+      "type": "tool_call",
+      "data": {
+        "tool": "currency_rate",
+        "args": {
+          "base": "USD",
+          "target": "UAH",
+          "amount": 3707.47
+        }
+      }
+    },
+    {
+      "event_id": 30,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 3,
+      "type": "tool_result",
+      "data": {
+        "tool": "currency_rate",
+        "content": "{\"status\": \"success\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.5, \"convention\": \"rate = скільки одиниць цільової валюти коштує 1 одиниця базової валюти\", \"amount\": 3707.47, \"converted_amount\": 153860.01}}"
+      }
+    },
+    {
+      "event_id": 31,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 4,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 32,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute_e6c3d734_step_3",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 4,
+      "type": "end",
+      "data": {
+        "final_message": "Apple: 100 000 грн -> 2 409.60 USD (currency_rate, amount=100000) -> зростання 9%/рік, 5 р. -> 3 707.47 USD (compound_interest) -> 153 860.01 грн (currency_rate, amount=3707.47); дохід 53 860.01 грн. Усі конвертації суми виконано інструментом currency_rate, а не вручну."
+      }
+    },
+    {
+      "event_id": 33,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_plan_execute",
+      "agent": "replanner",
+      "parent_step": null,
+      "step": 1,
+      "type": "replanner",
+      "data": {
+        "decision": "finish",
+        "n_steps_executed": 4
+      }
+    },
+    {
+      "event_id": 34,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_calculators",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 2
+      }
+    },
+    {
+      "event_id": 35,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_calculators",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "loan_payment",
+        "args": {
+          "principal": 200000,
+          "annual_rate": 14,
+          "months": 36
+        }
+      }
+    },
+    {
+      "event_id": 36,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_calculators",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "inflation_adjust",
+        "args": {
+          "amount": 100000,
+          "years": 3,
+          "rate": 9
+        }
+      }
+    },
+    {
+      "event_id": 37,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_calculators",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "loan_payment",
+        "content": "{\"status\": \"success\", \"data\": {\"principal\": 200000.0, \"annual_rate\": 14.0, \"months\": 36, \"monthly_payment\": 6835.53, \"total_payment\": 246079.08, \"overpayment\": 46079.08}}"
+      }
+    },
+    {
+      "event_id": 38,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_calculators",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "inflation_adjust",
+        "content": "{\"status\": \"success\", \"data\": {\"original_amount\": 100000.0, \"adjusted_amount\": 129502.9, \"inflation_delta\": 29502.9, \"years\": 3.0, \"rate\": 9.0}}"
+      }
+    },
+    {
+      "event_id": 39,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_calculators",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 40,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_calculators",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "За інструментами:\n• Щомісячний платіж за кредитом 200 000 грн під 14% на 36 міс: 6 835.53 грн (загалом 246 079.08, переплата 46 079.08 грн).\n• Сума 100 000 грн через 3 роки при інфляції 9%: 129 502.90 грн (ріст 29 502.90 грн)."
+      }
+    },
+    {
+      "event_id": 41,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_rag",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 42,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_rag",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "search_knowledge_base",
+        "args": {
+          "query": "дохідність ОВДП базовий сценарій оподаткування гарантії банківських депозитів"
+        }
+      }
+    },
+    {
+      "event_id": 43,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_rag",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "search_knowledge_base",
+        "content": "{\"status\": \"success\", \"data\": {\"results\": [{\"id\": \"03_ovdp_chunk_4\", \"source\": \"03_ovdp.md\", \"title\": \"Оподаткування\", \"text\": \"Доходи від ОВДП для резидентів України є **податковим кредитом/звільненням**:\\nнарахований купонний дохід не оподатковується ПДФО та військовим збором (нульова\\nставка оподаткування доходу від ОВДП). Це робить ОВДП одним із найбільш\\nподатково-ефективних внутрішніх інструментів.\"}, {\"id\": \"05_ukraine_tax_chunk_2\", \"source\": \"05_ukraine_tax.md\", \"title\": \"Звільнення та с"
+      }
+    },
+    {
+      "event_id": 44,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_rag",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 45,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_rag",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "За базою знань:\n• Дохідність ОВДП у базовому сценарії - 13.5% річних із щопіврічною капіталізацією (допущення сценарію, config.OVDP_ANNUAL_RATE).\n• Дохід від ОВДП для резидентів - нульова ставка оподаткування (без ПДФО та військовий збір).\n• Гарантії депозитів: ФГВФО - у воєнний час відшкодування 10"
+      }
+    },
+    {
+      "event_id": 46,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_approve",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 47,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_approve",
+      "agent": "react",
+      "parent_step": null,
+      "step": 0,
+      "type": "interrupt",
+      "data": {
+        "detail": "граф зупинено перед risky_tools - очікує рішення користувача"
+      }
+    },
+    {
+      "event_id": 48,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_approve",
+      "agent": "react",
+      "parent_step": null,
+      "step": 0,
+      "type": "approval",
+      "data": {
+        "detail": "користувач ЗАТВЕРДЖУЄ переказ -> invoke(None, config)"
+      }
+    },
+    {
+      "event_id": 49,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_approve",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "transfer_funds",
+        "args": {
+          "from_account": "ACC_001",
+          "to_account": "ACC_002",
+          "amount": 5000
+        },
+        "risky": true
+      }
+    },
+    {
+      "event_id": 50,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_approve",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "transfer_funds",
+        "content": "{\"status\": \"success\", \"data\": {\"transaction_id\": \"TXN-ACC_001-ACC_002-5000\", \"from_account\": \"ACC_001\", \"to_account\": \"ACC_002\", \"amount\": 5000.0, \"status_detail\": \"completed\"}}"
+      }
+    },
+    {
+      "event_id": 51,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_approve",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 52,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_approve",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "Переказ виконано."
+      }
+    },
+    {
+      "event_id": 53,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_reject",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 54,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_reject",
+      "agent": "react",
+      "parent_step": null,
+      "step": 0,
+      "type": "interrupt",
+      "data": {
+        "detail": "граф зупинено перед risky_tools - очікує рішення користувача"
+      }
+    },
+    {
+      "event_id": 55,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_reject",
+      "agent": "react",
+      "parent_step": null,
+      "step": 0,
+      "type": "rejection",
+      "data": {
+        "detail": "користувач ВІДХИЛЯЄ переказ -> update_state + hitl_rejection_message"
+      }
+    },
+    {
+      "event_id": 56,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_reject",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 57,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "sc_hitl_reject",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "Переказ скасовано за відхиленням користувача."
+      }
+    },
+    {
+      "event_id": 58,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error",
+      "agent": "planner",
+      "parent_step": null,
+      "step": 0,
+      "type": "planner",
+      "data": {
+        "run_id": "8c1d35bf",
+        "n_steps": 1,
+        "steps": [
+          "stock_price"
+        ]
+      }
+    },
+    {
+      "event_id": 59,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 60,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "stock_price",
+        "args": {
+          "ticker": "XYZ"
+        }
+      }
+    },
+    {
+      "event_id": 61,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "error",
+      "data": {
+        "tool": "stock_price",
+        "content": "{\"status\": \"error\", \"error\": {\"type\": \"not_found\", \"message\": \"Тікер XYZ не знайдено в ринкових даних\"}}"
+      }
+    },
+    {
+      "event_id": 62,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 63,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_0",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "Тікер XYZ не знайдено в ринкових даних."
+      }
+    },
+    {
+      "event_id": 64,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error",
+      "agent": "replanner",
+      "parent_step": null,
+      "step": 1,
+      "type": "replanner",
+      "data": {
+        "decision": "continue",
+        "reason": "Тікер XYZ невідомий (not_found) - замінюю на середньоринкову дохідність із KB.",
+        "n_updated_steps": 2
+      }
+    },
+    {
+      "event_id": 65,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 66,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "search_knowledge_base",
+        "args": {
+          "query": "середньоринкова очікувана дохідність акцій"
+        }
+      }
+    },
+    {
+      "event_id": 67,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "search_knowledge_base",
+        "content": "{\"status\": \"success\", \"data\": {\"results\": [{\"id\": \"04_shares_chunk_3\", \"source\": \"04_shares.md\", \"title\": \"Демонстраційна очікувана дохідність для базового сценарію\", \"text\": \"> **Допущення сценарію (навчальне демонстраційне значення):** у базовому\\n> розрахунковому сценарії проєкту (hw-2.md: інвестиція 100 000 грн на 5 років\\n> в акції Apple) закладено **очікувану середньорічну дохідність 9% річних**\\n> (frequency=1). Значення фіксовано у `config.py` (змінна середовища\\n> `AAPL_EXPECTED_ANNUAL_"
+      }
+    },
+    {
+      "event_id": 68,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 69,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_1",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "За базою знань: очікувана середньорічна дохідність акцій - 9%."
+      }
+    },
+    {
+      "event_id": 70,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error",
+      "agent": "replanner",
+      "parent_step": null,
+      "step": 1,
+      "type": "replanner",
+      "data": {
+        "decision": "continue",
+        "reason": "Дохідність отримано, залишився розрахунок.",
+        "n_updated_steps": 1
+      }
+    },
+    {
+      "event_id": 71,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 72,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "compound_interest",
+        "args": {
+          "principal": 100000,
+          "rate": 9,
+          "years": 5,
+          "frequency": 1
+        }
+      }
+    },
+    {
+      "event_id": 73,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "compound_interest",
+        "content": "{\"status\": \"success\", \"data\": {\"principal\": 100000.0, \"final_amount\": 153862.4, \"interest_earned\": 53862.4, \"rate\": 9.0, \"years\": 5.0, \"frequency\": 1}}"
+      }
+    },
+    {
+      "event_id": 74,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 75,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error_8c1d35bf_step_2",
+      "agent": "react",
+      "parent_step": 1,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "Очікувана сума через 5 років за середньою дохідністю 9%: 153 862.40 грн."
+      }
+    },
+    {
+      "event_id": 76,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "full_replanner_error",
+      "agent": "replanner",
+      "parent_step": null,
+      "step": 1,
+      "type": "replanner",
+      "data": {
+        "decision": "finish",
+        "reason": "Усі доступні кроки виконано; невідомий тікер XYZ компенсовано середньоринковою дохідністю.",
+        "n_updated_steps": 0
+      }
+    },
+    {
+      "event_id": 77,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 78,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "compound_interest",
+        "args": {
+          "principal": 100000,
+          "rate": 12,
+          "years": 2,
+          "frequency": 1
+        }
+      }
+    },
+    {
+      "event_id": 79,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "compound_interest",
+        "content": "{\"status\": \"success\", \"data\": {\"principal\": 100000.0, \"final_amount\": 125440.0, \"interest_earned\": 25440.0, \"rate\": 12.0, \"years\": 2.0, \"frequency\": 1}}"
+      }
+    },
+    {
+      "event_id": 80,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 81,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "Через 2 роки: 125 440.00 грн (дохід 25 440.00 грн)."
+      }
+    },
+    {
+      "event_id": 82,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 3,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 83,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 3,
+      "type": "tool_call",
+      "data": {
+        "tool": "compound_interest",
+        "args": {
+          "principal": 100000,
+          "rate": 12,
+          "years": 3,
+          "frequency": 1
+        }
+      }
+    },
+    {
+      "event_id": 84,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 3,
+      "type": "tool_result",
+      "data": {
+        "tool": "compound_interest",
+        "content": "{\"status\": \"success\", \"data\": {\"principal\": 100000.0, \"final_amount\": 140492.8, \"interest_earned\": 40492.8, \"rate\": 12.0, \"years\": 3.0, \"frequency\": 1}}"
+      }
+    },
+    {
+      "event_id": 85,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 4,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 86,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "persist_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 4,
+      "type": "end",
+      "data": {
+        "final_message": "Через 3 роки: 140 492.80 грн (дохід 40 492.80 грн; база 100 000 грн, 12% - зі збереженого контексту)."
+      }
+    },
+    {
+      "event_id": 87,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "restore_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 1
+      }
+    },
+    {
+      "event_id": 88,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "restore_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 0,
+      "type": "interrupt",
+      "data": {
+        "detail": "граф зупинено перед risky_tools - стан збережено, процес завершується"
+      }
+    },
+    {
+      "event_id": 89,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "restore_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 0,
+      "type": "approval",
+      "data": {
+        "detail": "новий процес: стан відновлено через get_state(), користувач ЗАТВЕРДЖУЄ -> invoke(None, config)"
+      }
+    },
+    {
+      "event_id": 90,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "restore_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_call",
+      "data": {
+        "tool": "transfer_funds",
+        "args": {
+          "from_account": "ACC_003",
+          "to_account": "ACC_004",
+          "amount": 3000
+        },
+        "risky": true
+      }
+    },
+    {
+      "event_id": 91,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "restore_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 1,
+      "type": "tool_result",
+      "data": {
+        "tool": "transfer_funds",
+        "content": "{\"status\": \"success\", \"data\": {\"transaction_id\": \"TXN-ACC_003-ACC_004-3000\", \"from_account\": \"ACC_003\", \"to_account\": \"ACC_004\", \"amount\": 3000.0, \"status_detail\": \"completed\"}}"
+      }
+    },
+    {
+      "event_id": 92,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "restore_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "llm_call",
+      "data": {
+        "n_tool_calls": 0
+      }
+    },
+    {
+      "event_id": 93,
+      "timestamp": "2026-12-17T13:51:22Z",
+      "thread_id": "restore_demo",
+      "agent": "react",
+      "parent_step": null,
+      "step": 2,
+      "type": "end",
+      "data": {
+        "final_message": "Переказ виконано (відновлено з переривання)."
+      }
+    }
+  ]
 }

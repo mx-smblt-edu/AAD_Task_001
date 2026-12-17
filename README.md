@@ -41,7 +41,7 @@
   ReAct-агентом), `replanner` (structured output -> модель `ReplanDecision`,
   оцінює прогрес **після кожного** кроку).
 - **Checkpointer**: єдиний персистентний граф — `SqliteSaver` на
-  `task_001.db` (підтримує `persist`/`restore`/`get_state`). ПІДграфи
+  `task_001.db` (підтримує `persist`/`restore`/`get_state`). Підграфи
   ReAct у executor'і ізольовані: `MemorySaver` + унікальний
   `thread_id = f"{parent_thread_id}_{run_id}_step_{executed_counter}"`
   (глобальний лічильник виконаних кроків — див. розділ «Архітектурні
@@ -349,7 +349,7 @@ structured outputs): `should_continue=True` -> оновлений план (ре
 (тест `test_rag.py::test_kb_rates_consistent_with_config` контролює
 узгодженість ставок між `config.py` та `knowledge_base/`).
 
-### 5. ПІДграфи ReAct в executor'і — ізоляція стану
+### 5. Підграфи ReAct в executor'і — ізоляція стану
 
 ПІДграф виконує один крок плану: `MemorySaver` (stan не має переживати
 запуск) + унікальний `thread_id = f"{parent_thread_id}_{run_id}_step_{executed_counter}"`,
@@ -453,7 +453,7 @@ Agentic RAG — це **самостійне рішення агента** про
   (14 тестів); (в) для живого P&E з менш швидким провайдером можна збільшити
   таймаути (`LLM_TIMEOUT_S`, `--timeout`) — див. розділ «Сценарії».
 - **Орієнтовний бюджет викликів live-режиму `full_trajectory`**: ~40–60
-  викликів чат-моделі (ReAct-цикли, ПІДграфи, planner/replanner) + ~50
+  викликів чат-моделі (ReAct-цикли, Підграфи, planner/replanner) + ~50
   викликів embeddings (45 чанків при індексації, пошук по запитам). Точна
   кількість залежить від маршруту живої LLM.
 - **ChromaDB**: колекція `finance_kb`, 45 чанків, cosine-відстань;
