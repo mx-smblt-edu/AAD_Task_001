@@ -1,0 +1,11 @@
+# Генераційні артефакти/кеші проєкту Task_001 (згенеровані файли).
+# Зверніть увагу: trajectory.json та pytest_output.txt НЕ ігноруються —
+# це артефакти здачі (hw-2.md «Формат здачі»).
+task_001.db
+chroma_db/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+.DS_Store

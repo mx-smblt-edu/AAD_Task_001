@@ -1,0 +1,15 @@
+# Залежності проєкту Task_001 (фінансовий ReAct / Plan-and-Execute агент)
+#
+# Примітка щодо версій:
+# - Версії langchain-core/langgraph зафіксовані під фактично доступне в
+#   робочому просторі оточення (langchain-core 1.8.4, langgraph 1.2.24) —
+#   сумісні з вимогою плану langchain>=0.3 / langgraph>=0.2.
+# - chromadb обмежена діапазоном >=0.5,<0.6: API пакету суттєво мінявся між
+#   0.4.x, 0.5.x та 0.6.x (імення PersistentClient, семантика upsert).
+langchain-core==1.8.4
+langchain-openai==1.8.5
+langgraph==1.2.24
+langgraph-checkpoint-sqlite>=2.0
+pydantic>=2.7,<3.0
+chromadb>=0.5,<0.6
+pytest>=8.0
